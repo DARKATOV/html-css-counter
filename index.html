@@ -3,19 +3,51 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Contador online sin dependencias.">
+  <meta name="description" content="Contador online sin dependencias: varios contadores, paso configurable, deshacer y atajos de teclado.">
+  <meta name="theme-color" content="#0e0e10">
   <title>Contador</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="src/main.js"></script>
 </head>
 <body>
   <main class="app">
-    <h1>Contador</h1>
-    <div class="counter">
-      <button type="button" id="minus" class="round" aria-label="Restar">−</button>
-      <output id="value" aria-live="polite">0</output>
-      <button type="button" id="plus" class="round" aria-label="Sumar">+</button>
+    <header class="head">
+      <h1>Contador</h1>
+      <p class="muted">Cuenta cafés, vueltas, repeticiones… <kbd>+</kbd> <kbd>−</kbd> <kbd>0</kbd> <kbd>Ctrl Z</kbd></p>
+    </header>
+
+    <div class="tabs-row">
+      <div id="tabs" class="tabs" role="tablist" aria-label="Contadores"></div>
+      <button type="button" id="add" class="chip" aria-label="Añadir contador">+ Nuevo</button>
     </div>
+
+    <section class="card" aria-label="Contador seleccionado">
+      <label class="sr" for="name">Nombre del contador</label>
+      <input id="name" class="name" maxlength="40" autocomplete="off">
+
+      <div class="counter">
+        <button type="button" id="minus" class="round">−</button>
+        <output id="value" aria-live="polite">0</output>
+        <button type="button" id="plus" class="round primary">+</button>
+      </div>
+
+      <div class="options">
+        <div id="steps" class="steps" role="group" aria-label="Paso"></div>
+        <label class="switch"><input type="checkbox" id="negative"> Permitir negativos</label>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="undo" class="chip">↶ Deshacer</button>
+        <button type="button" id="reset" class="chip">Poner a cero</button>
+        <button type="button" id="remove" class="chip danger">Borrar contador</button>
+      </div>
+    </section>
+
+    <footer class="foot">
+      Hecho por <a href="https://atoperez.dev">Ato Pérez</a> · <a href="https://github.com/DARKATOV/html-css-counter">Código</a>
+    </footer>
   </main>
 </body>
 </html>
