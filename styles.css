@@ -1,0 +1,9 @@
+:root { --ink: #0e0e10; --surface: #17171b; --line: #2c2c33; --text: #f4f4f6; --muted: #9a9aa3; --red: #d7141f; color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100vh; display: grid; place-items: center; background: var(--ink); color: var(--text); font: 16px/1.5 system-ui, sans-serif; }
+.app { display: grid; justify-items: center; gap: 24px; padding: 24px; }
+.counter { display: flex; align-items: center; gap: 28px; }
+output { min-width: 3ch; text-align: center; font: 800 clamp(64px, 18vw, 128px)/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.round { width: 72px; height: 72px; border-radius: 50%; border: 2px solid var(--line); background: var(--surface); color: var(--text); font-size: 36px; cursor: pointer; }
+.round:hover { border-color: var(--red); }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
