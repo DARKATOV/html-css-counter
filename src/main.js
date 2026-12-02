@@ -118,8 +118,9 @@ ui.tabs.addEventListener('keydown', (event) => {
 })
 
 document.addEventListener('keydown', (event) => {
+  // Typing in the name field must not count; checkboxes and buttons keep the shortcuts.
   const target = event.target
-  if (target instanceof HTMLInputElement || target.closest?.('[role="tablist"]')) return
+  if (target.matches?.('input:not([type]), input[type="text"], textarea') || target.closest?.('[role="tablist"]')) return
   const action = keyToAction(event)
   if (!action) return
   event.preventDefault()
